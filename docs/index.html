@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding family photo timeline for separate parent calls | KinTurn</title>
+<meta name="description" content="A wedding photographer’s guide to family formals with divorced parents. Rehearse six groups, compare waiting times and print a free shot list and private worksheet.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://fengmang06-boop.github.io/kinturn/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#183a37;background:#f9f7ef;font:17px/1.55 system-ui,sans-serif}
+header,main,footer{width:min(92%,1000px);margin:auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6em}
+header{padding:20px 0;border-bottom:1px solid #bdc9bf}
+a{color:#006755;text-underline-offset:4px;font-weight:600}
+a:hover,button:hover{color:#903714}
+header b{font: bold 28px Georgia,serif;letter-spacing:-1px}
+h1,h2{font:normal clamp(37px,5vw,62px)/1.07 Georgia,serif;letter-spacing:-.036em;margin:12px 0 20px;max-width:840px}
+h2{font-size:32px}
+p{max-width:72ch;margin:12px 0 20px}
+.k{display:block;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.14em;color:#006755;margin-top:36px}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;margin:18px 0}
+section{padding:24px;background:#fffefa;border:1px solid #d3dacf;border-radius:14px}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+label,header a,small,footer,button{font-size:14px}
+label{font-weight:600}
+input{width:100%;display:block;accent-color:#036654;min-height:30px;margin:4px 0;cursor:pointer}
+output{display:block;font-size:23px;font-weight:500;font-variant-numeric:tabular-nums}
+button{border:none;color:#026657;background:none;font-weight:600;cursor:pointer;text-decoration:underline;padding:10px}
+.flag{font-size:14px;font-weight:700;letter-spacing:.03em}
+#before{color:#953d22}
+#after{background:#123e39;color:white;border-color:#123e39}
+h3{font:normal 33px/1.2 Georgia,serif;margin:6px 0 22px;letter-spacing:-.02em}
+.track{background:#ede8de;height:13px;margin:6px 0 18px;border-radius:3px}
+.track i{display:block;height:100%;background:#b34d28;border-radius:3px}
+#after .track{background:#365d58}
+#after i{background:#9de7c0}
+.time{font-variant-numeric:tabular-nums;font-size:16px}
+#result{font-weight:600;background:#e1efe3;padding:15px;margin:0;max-width:none}
+#result.warn{background:#ffebce;color:#853915}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:16px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #d2d9cd;padding:10px 8px}
+th{font-size:14px}
+td:first-child{white-space:nowrap}
+.hold{background:#feefd5}
+.links{margin:32px 0 20px;padding:24px 0;border-top:1px solid #bdc9bf}
+.primary{display:inline-block;color:white;background:#006755;padding:13px 19px;border-radius:8px;text-decoration:none}
+.primary:hover{color:white;background:#164139}
+footer{padding:24px 0;border-top:1px solid #bdc9bf;margin-top:48px}
+@media(max-width:740px){form{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr;gap:12px}section{padding:17px}td,th{padding:8px 3px}table{font-size:14px}header a{font-size:13px}h3{font-size:27px;margin-bottom:12px}header{padding:14px 0}.k{margin-top:24px}input{min-height:38px}.links{align-items:start;flex-direction:column}}
+@media print{body{font:11pt/1.2 Arial;background:white}header,.links,footer,.tips,button,input{display:none}.grid{grid-template-columns:1fr 1fr}h1{font-size:24pt}h2,h3{font-size:17pt}.k{margin-top:0}#after{color:#183a37;background:white}section,td,th{padding:6px}.track{display:none}output{font-size:13pt}form{grid-template-columns:repeat(4,1fr)}}
+</style>
+<header><b>KinTurn</b><a href="https://github.com/fengmang06-boop/kinturn/releases/download/v1.0.0/KinTurn-family-formals.pdf" type="application/pdf">Free shot list PDF ↓</a></header>
+<main>
+<span class="k">Field guide &nbsp; / &nbsp; Wedding family formals</span>
+<h1>Separate photos. Still waiting together?</h1>
+<p>Rae and Jo want separate calls. They never share a frame, yet the original list puts them at the arch together for eight minutes. Try moving two other portraits between their groups.</p>
+<noscript>Enable JavaScript for the rehearsal. The PDF above works without it.</noscript>
+<div class="row"><strong>Rehearse six groups at 15:00</strong><button type="reset" form="controls">Reset times</button></div>
+<form id="controls">
+<label>Start time<output id="time"></output><input type="range" min="8" max="20" value="15" id="start" aria-label="Start hour"></label>
+<label>Call guests early<output id="early"></output><input type="range" min="0" max="15" value="2" id="lead" aria-label="Minutes to arrive"></label>
+<label>Time to leave<output id="clear"></output><input type="range" min="0" max="15" value="3" id="gap" aria-label="Minutes between visits"></label>
+<label>Time available<output id="limit"></output><input type="range" min="10" max="50" value="25" id="budget" aria-label="Available minutes"></label>
+</form>
+<div class="grid">
+<section id="before"><div class="flag">ORIGINAL ORDER &nbsp; / &nbsp; 1 2 3 4 5 6</div><h3 id="overlap"></h3></section>
+<section id="after"><div class="flag">REVISED ORDER &nbsp; / &nbsp; 1 4 6 5 2 3</div><h3 id="space"></h3></section>
+</div>
+<p id="result" role="status"></p>
+<small>Each bar runs from the guest’s call to the end of their last photo. Both diagrams use the same time scale. The first call can precede the session.</small>
+<div class="row links"><a class="primary" href="https://github.com/fengmang06-boop/kinturn/blob/main/your-first-session.md">Plan with your own list offline →</a><a href="https://github.com/fengmang06-boop/kinturn/releases/download/v1.0.0/KinTurn-family-formals.pdf">Print a blank crew sheet &amp; private worksheet</a></div>
+<h2>Revised family photo timeline</h2>
+<p>Alex and Sam are the couple. Shots 6 and 5 give Rae time to leave before Jo is called. If seven minutes won’t cover both the departure and the early call, add a hold before shot 2.</p>
+<table aria-label="Revised shot list"><thead><tr><th>Start</th><th>Shot</th><th>Call by name</th><th>Min</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="tips">
+<span class="k">Before the wedding</span>
+<h2>What to ask about divorced parents</h2>
+<p>Ask the couple privately. “Who would like separate arrival times? Are there any specific photos you want with just one person?” Check the exact names in every group. A four-person portrait doesn’t cover a requested photo of two.</p>
+<p>Choose one caller. Give them the group list and keep any personal reasons off the sheet. Print the PDF single-sided so the private worksheet stays separate. Both blank pages are free to use on client shoots.</p>
+<h2>When a group is late</h2>
+<p>Pause the next call. Have the coordinator confirm the previous guest has left, check the walking route and recalculate the time left. These fictional timings assume one portrait location. They cannot guarantee separation or safety.</p>
+</div>
+</main>
+<footer><span>KinTurn · Photographer’s field guide</span><a href="https://github.com/fengmang06-boop/kinturn">Project &amp; offline instructions ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+const clock=t=>[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':')
+const list=[[1,'Alex, Sam, Rae',3],[4,'Alex, Rae, Nico',3],[6,'Alex, Sam, Nico, Maya',4],[5,'Alex, Sam',3],[2,'Alex, Sam, Jo, Maya',4],[3,'Sam, Jo',2]]
+function show(){
+ const start=60*+el('start').value,lead=+el('lead').value,gap=+el('gap').value,budget=+el('budget').value
+ const hold=Math.max(0,lead+gap-7),end=start+19+hold,base=start-lead
+ el('time').value=clock(start)
+ document.querySelector('main .row strong').textContent='Rehearse six groups at '+clock(start)
+ for(const [key,n] of [['early',lead],['clear',gap],['limit',budget]])el(key).value=n+' min'
+ function draw(id,release,call,last){
+  const section=el(id)
+  section.querySelectorAll('.time,.track').forEach(n=>n.remove())
+  for(const [name,a,b] of [['Rae',base,release],['Jo',call,last]]){
+   const row=document.createElement('div'),track=document.createElement('div'),bar=document.createElement('i')
+   row.className='row time'
+   row.textContent=name
+   const times=document.createElement('span')
+   times.textContent=clock(a)+' – '+clock(b)
+   row.append(times)
+   track.className='track'
+   bar.style.marginLeft=(a-base)*100/(end-base)+'%'
+   bar.style.width=(b-a)*100/(end-base)+'%'
+   track.append(bar)
+   section.append(row,track)
+  }
+ }
+ draw('before',start+12,start+3-lead,start+9)
+ draw('after',start+6,start+13+hold-lead,end)
+ el('overlap').textContent=(6+lead)+' min together'
+ const space=7+hold-lead
+ el('space').textContent=space?space+' min between visits':'Back-to-back visits'
+ el('result').className=19+hold>budget?'warn':''
+ const diff=budget-19-hold
+ el('result').textContent=(19+hold)+' min total · '+hold+' min on hold · Finish '+clock(end)+' · '+(diff<0?(-diff)+' min over budget':diff===0?'No time to spare':diff+' min to spare')
+ const table=el('rows')
+ table.replaceChildren()
+ let t=start
+ function row(id,names,d){
+  const tr=table.insertRow()
+  if(id==='–')tr.className='hold'
+  for(const value of [clock(t),id,names,d])tr.insertCell().textContent=value
+  t+=d
+ }
+ for(const [id,names,d] of list){
+  if(id===2&&hold)row('–','Hold for changeover',hold)
+  row(id,names,d)
+ }
+}
+el('controls').addEventListener('input',show)
+el('controls').addEventListener('reset',()=>setTimeout(show,0))
+show()
+</script>
+</html>
