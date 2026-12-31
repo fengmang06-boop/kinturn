@@ -1,0 +1,13 @@
+{
+  "format": "KinTurn-1",
+  "data": {
+    "shots": "Alex, Sam, Rae | 3\nAlex, Sam, Jo, Maya | 4\nSam, Jo | 2\nAlex, Rae, Nico | 3\nAlex, Sam | 3\nAlex, Sam, Nico, Maya | 4",
+    "pairs": "Rae, Jo",
+    "must": "Alex, Sam\nAlex, Rae, Nico\nSam, Jo",
+    "start": "15:00",
+    "lead": "2",
+    "gap": "3",
+    "budget": "25"
+  },
+  "done": []
+}
