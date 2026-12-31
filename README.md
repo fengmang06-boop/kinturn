@@ -1,10 +1,18 @@
-# KinTurn · Wedding family portrait planner
+# KinTurn · Wedding family photo timeline and shot list
+
+**Planning separate photos with divorced parents?** See how a photographer can turn eight minutes of shared waiting into a five-minute gap within the same 19-minute session.
+
+[Rehearse the six groups in your browser](https://fengmang06-boop.github.io/kinturn/) · [Free two-page PDF for client shoots](https://github.com/fengmang06-boop/kinturn/releases/download/v1.0.0/KinTurn-family-formals.pdf) · [Use your own list offline](your-first-session.md)
+
+Print the PDF single-sided. Give the caller page one and keep page two private. The interactive example uses fictional names. The desktop planner below accepts your own lists.
 
 [Download KinTurn 1.0 for desktop](https://github.com/fengmang06-boop/kinturn/releases/download/v1.0.0/KinTurn-1.0.zip) · [Crew sheet example](example-crew.txt) · [One guest’s call note](example-note.txt)
 
 Two guests can be in different photos and still spend ten minutes waiting together. KinTurn checks the whole visit, from the early call to the last frame. It helps wedding photographers and coordinators plan a single portrait area without putting private instructions on the crew sheet.
 
 **Try it before paying.** Unzip the download and open **KinTurn.html** in desktop Chrome or Edge. No installation, account or internet connection is needed for planning. All examples use fictional names.
+
+Personal use and evaluation are free. For paid client work, [license the desktop planner for US$9 once](https://buy.stripe.com/fZu4gz5q70fV7p65TD8Zq0o?client_reference_id=kt_readme). One operator, unlimited weddings on v1. Keep the receipt and use the same file. [Limits](#limits) · [Terms and help](#license-and-support)
 
 ## A six-shot rehearsal
 
