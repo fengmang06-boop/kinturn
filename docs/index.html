@@ -54,7 +54,7 @@ footer{padding:24px 0;border-top:1px solid #bdc9bf;margin-top:48px}
 <main>
 <span class="k">Field guide &nbsp; / &nbsp; Wedding family formals</span>
 <h1>Separate photos. Still waiting together?</h1>
-<p>Rae and Jo want separate calls. They never share a frame, yet the original list puts them at the arch together for eight minutes. Try moving two other portraits between their groups.</p>
+<p>Rae and Jo want separate calls. They never share a frame, yet the original list puts them at the arch together for <strong id="shared">8 minutes</strong>. See what happens when two other portraits fill the changeover.</p>
 <noscript>Enable JavaScript for the rehearsal. The PDF above works without it.</noscript>
 <div class="row"><strong>Rehearse six groups at 15:00</strong><button type="reset" form="controls">Reset times</button></div>
 <form id="controls">
@@ -63,11 +63,16 @@ footer{padding:24px 0;border-top:1px solid #bdc9bf;margin-top:48px}
 <label>Time to leave<output id="clear"></output><input type="range" min="0" max="15" value="3" id="gap" aria-label="Minutes between visits"></label>
 <label>Time available<output id="limit"></output><input type="range" min="10" max="50" value="25" id="budget" aria-label="Available minutes"></label>
 </form>
+<div class="row"><button id="challenge" type="button">Try a 15-minute departure in a 25-minute session</button></div>
 <div class="grid">
 <section id="before"><div class="flag">ORIGINAL ORDER &nbsp; / &nbsp; 1 2 3 4 5 6</div><h3 id="overlap"></h3></section>
 <section id="after"><div class="flag">REVISED ORDER &nbsp; / &nbsp; 1 4 6 5 2 3</div><h3 id="space"></h3></section>
 </div>
-<p id="result" role="status"></p>
+<p id="result" role="status" tabindex="-1"></p>
+<div id="handoff" aria-live="polite">
+<p id="caller"></p>
+<button id="extend" type="button" hidden></button>
+</div>
 <small>Each bar runs from the guest’s call to the end of their last photo. Both diagrams use the same time scale. The first call can precede the session.</small>
 <div class="row links"><a class="primary" href="https://github.com/fengmang06-boop/kinturn/blob/main/your-first-session.md">Plan with your own list offline →</a><a href="https://github.com/fengmang06-boop/kinturn/releases/download/v1.0.0/KinTurn-family-formals.pdf">Print a blank crew sheet &amp; private worksheet</a></div>
 <h2>Revised family photo timeline</h2>
@@ -112,11 +117,18 @@ function show(){
  }
  draw('before',start+12,start+3-lead,start+9)
  draw('after',start+6,start+13+hold-lead,end)
+ el('shared').textContent=(6+lead)+' minutes'
  el('overlap').textContent=(6+lead)+' min together'
  const space=7+hold-lead
  el('space').textContent=space?space+' min between visits':'Back-to-back visits'
  el('result').className=19+hold>budget?'warn':''
  const diff=budget-19-hold
+ el('extend').value=19+hold
+ el('extend').hidden=diff>=0
+ el('extend').textContent=diff<0?'Try an agreed finish at '+clock(end)+' ('+(19+hold)+' min)':''
+ el('caller').textContent=diff<0
+  ?'Pause the calls. The slot ends at '+clock(start+budget)+'. Ask the couple and coordinator for '+(-diff)+' more '+(diff===-1?'minute':'minutes')+' or move a group to another session. Keep the agreed separation.'
+  :'Caller’s cue · Rae finishes at '+clock(start+6)+'. Confirm Rae has left before calling Jo at '+clock(start+13+hold-lead)+'. Jo’s first photo starts at '+clock(start+13+hold)+'. If the exit is delayed, hold the call and recheck the finish time.'
  el('result').textContent=(19+hold)+' min total · '+hold+' min on hold · Finish '+clock(end)+' · '+(diff<0?(-diff)+' min over budget':diff===0?'No time to spare':diff+' min to spare')
  const table=el('rows')
  table.replaceChildren()
@@ -133,6 +145,17 @@ function show(){
  }
 }
 el('controls').addEventListener('input',show)
+el('challenge').onclick=()=>{
+ for(const [id,v] of Object.entries({start:15,lead:2,gap:15,budget:25}))el(id).value=v
+ show()
+ el('result').scrollIntoView?.({block:'center'})
+}
+el('extend').onclick=()=>{
+ if(el('extend').hidden)return
+ el('budget').value=el('extend').value
+ show()
+ el('result').focus({preventScroll:true})
+}
 el('controls').addEventListener('reset',()=>setTimeout(show,0))
 show()
 </script>
